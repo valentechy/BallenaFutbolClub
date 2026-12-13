@@ -11,15 +11,17 @@
     "Saez"
   ],
   "negros": [
-    "Juanma Roman",
     "Emilio Sanchez",
     "Alfonso",
     "Ale",
     "Diego",
-    "Jose",
     "Magan",
     "Miguel"
   ],
   "resultado": "blancos",
-  "marcador": "11-0"
+  "marcador": "11-0",
+  "invitados": [
+    "Juanma (negros)",
+    "Jose (negros)"
+  ]
 }

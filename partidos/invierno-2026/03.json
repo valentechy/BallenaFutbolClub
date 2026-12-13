@@ -4,14 +4,14 @@
     "Robe",
     "Pedro",
     "Jose",
-    "Jesus"
+    "Jesus",
+    "Pablo Moreno"
   ],
   "negros": [
     "Laso",
     "Pele",
     "Diego",
     "Saez",
-    "Pablo Moreno",
     "Emilio Sanchez"
   ],
   "invitados": [
@@ -20,6 +20,6 @@
     "Antonio (Robe) (blancos)",
     "Pablo (negros)"
   ],
-  "resultado": "negros",
-  "marcador": "4-8"
+  "resultado": "blancos",
+  "marcador": "8-4"
 }
