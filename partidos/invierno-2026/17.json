@@ -1,0 +1,25 @@
+{
+  "fecha": "2026-12-02",
+  "blancos": [
+    "Feli",
+    "Pablo Romero",
+    "Diego",
+    "Pablo Moreno",
+    "Juanfe",
+    "Javi",
+    "Laso",
+    "Ale"
+  ],
+  "negros": [
+    "Alvaro Caspi",
+    "Robe",
+    "Adolfo",
+    "Tonino",
+    "Ale Kun",
+    "Emilio Sanchez",
+    "Alfonso",
+    "Marcos"
+  ],
+  "resultado": "blancos",
+  "marcador": "6-2"
+}

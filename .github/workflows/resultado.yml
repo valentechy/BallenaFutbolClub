@@ -3,8 +3,11 @@ name: Registrar resultado
 on:
   workflow_dispatch:
     inputs:
-      fecha:
-        description: "Fecha del partido (YYYY-MM-DD), debe existir partidos/<fecha>.json"
+      liga:
+        description: "Liga (ej. invierno-2026, verano-2027)"
+        required: true
+      jornada:
+        description: "Número de jornada; debe existir partidos/<liga>/<NN>.json"
         required: true
       resultado:
         description: "Resultado"
@@ -34,20 +37,22 @@ jobs:
           node-version: 20
       - name: Guardar resultado
         env:
-          FECHA: ${{ inputs.fecha }}
+          LIGA: ${{ inputs.liga }}
+          JORNADA: ${{ inputs.jornada }}
           RESULTADO: ${{ inputs.resultado }}
           MARCADOR: ${{ inputs.marcador }}
-        run: node scripts/set-result.mjs "$FECHA" "$RESULTADO" "$MARCADOR"
+        run: node scripts/set-result.mjs "$LIGA" "$JORNADA" "$RESULTADO" "$MARCADOR"
       - name: Validar y generar
         run: node scripts/build.mjs
       - name: Commit
         env:
-          FECHA: ${{ inputs.fecha }}
+          LIGA: ${{ inputs.liga }}
+          JORNADA: ${{ inputs.jornada }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add partidos
-          git commit -m "Resultado ${FECHA}"
+          git commit -m "Resultado ${LIGA} jornada ${JORNADA}"
           git push
 
   publicar:

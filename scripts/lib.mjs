@@ -7,6 +7,7 @@ export const MATCHES_DIR = join(ROOT, "partidos");
 
 export const RESULTADOS = ["blancos", "negros", "empate"];
 export const PUNTOS = { victoria: 4, empate: 2, derrota: 1 };
+export const LIGA_RE = /^(invierno|verano)-\d{4}$/;
 
 const norm = (s) => s.trim().toLowerCase();
 
@@ -18,50 +19,77 @@ export function loadPlayers() {
   for (const n of list) {
     if (typeof n !== "string" || !n.trim()) throw new Error(`${file}: hay nombres vacíos o no válidos`);
     if (n !== n.trim()) throw new Error(`${file}: '${n}' tiene espacios al principio o al final`);
-    if (seen.has(norm(n)))
-      throw new Error(`${file}: nombre duplicado: '${seen.get(norm(n))}' / '${n}'`);
+    if (seen.has(norm(n))) throw new Error(`${file}: nombre duplicado: '${seen.get(norm(n))}' / '${n}'`);
     seen.set(norm(n), n);
   }
   return new Set(list);
 }
 
-export function loadMatches() {
-  const players = loadPlayers();
-  return readdirSync(MATCHES_DIR)
-    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
-    .sort()
-    .map((f) => {
-      const match = JSON.parse(readFileSync(join(MATCHES_DIR, f), "utf8"));
-      match.fecha = f.replace(".json", "");
-      validate(match, f, players);
-      return match;
-    });
+export function matchPath(liga, jornada) {
+  return join(MATCHES_DIR, liga, `${String(jornada).padStart(2, "0")}.json`);
 }
 
-function validate(m, file, players) {
+export function ligaLabel(liga) {
+  const [tipo, año] = liga.split("-");
+  return `${tipo[0].toUpperCase()}${tipo.slice(1)} ${año}`;
+}
+
+/** Devuelve [{ liga, partidos: [...] }] con las ligas ordenadas de más antigua a más reciente. */
+export function loadLigas() {
+  const players = loadPlayers();
+  const ligas = [];
+  for (const liga of readdirSync(MATCHES_DIR, { withFileTypes: true })) {
+    if (!liga.isDirectory()) continue;
+    if (!LIGA_RE.test(liga.name)) throw new Error(`partidos/${liga.name}: la liga debe llamarse invierno-AAAA o verano-AAAA`);
+    const dir = join(MATCHES_DIR, liga.name);
+    const partidos = readdirSync(dir)
+      .filter((f) => f !== ".gitkeep")
+      .sort()
+      .map((f) => {
+        const label = `${liga.name}/${f}`;
+        if (!/^\d{2}\.json$/.test(f)) throw new Error(`${label}: el archivo debe llamarse NN.json (01.json, 02.json...)`);
+        const m = JSON.parse(readFileSync(join(dir, f), "utf8"));
+        m.jornada = Number(f.slice(0, 2));
+        validate(m, label, players);
+        return m;
+      });
+    ligas.push({ liga: liga.name, partidos });
+  }
+  const last = (l) => l.partidos.map((p) => p.fecha).sort().at(-1) ?? "";
+  return ligas.sort((a, b) => last(a).localeCompare(last(b)) || a.liga.localeCompare(b.liga));
+}
+
+function validate(m, label, players) {
   const fail = (msg) => {
-    throw new Error(`${file}: ${msg}`);
+    throw new Error(`${label}: ${msg}`);
   };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(m.fecha ?? "")) fail("falta 'fecha' (YYYY-MM-DD)");
   if (!Array.isArray(m.blancos) || !Array.isArray(m.negros)) fail("faltan los equipos 'blancos' y 'negros'");
-  const all = [...m.blancos, ...m.negros];
+  const suplentes = Array.isArray(m.suplentes) ? m.suplentes : [];
+  const all = [...m.blancos, ...m.negros, ...suplentes];
   if (all.some((n) => typeof n !== "string" || !n.trim())) fail("hay nombres vacíos");
   const dup = all.find((n, i) => all.indexOf(n) !== i);
   if (dup) fail(`jugador repetido: ${dup}`);
-  const suplentes = Array.isArray(m.suplentes) ? m.suplentes : [];
-  const unknown = [...all, ...suplentes].filter((n) => !players.has(n));
+  const unknown = all.filter((n) => !players.has(n));
   if (unknown.length) fail(`jugadores que no existen en jugadores.json: ${unknown.join(", ")}`);
   if (m.resultado != null && !RESULTADOS.includes(m.resultado))
     fail(`resultado inválido '${m.resultado}' (usa ${RESULTADOS.join(" | ")})`);
+  if (m.marcador != null) {
+    const g = /^(\d+)-(\d+)$/.exec(m.marcador);
+    if (!g) fail(`marcador inválido '${m.marcador}' (usa 5-3, blancos-negros)`);
+    const esperado = +g[1] > +g[2] ? "blancos" : +g[1] < +g[2] ? "negros" : "empate";
+    if (m.resultado !== esperado) fail(`el marcador ${m.marcador} implica '${esperado}', pero resultado es '${m.resultado}'`);
+  }
 }
 
-export function computeStandings(matches) {
+export function computeStandings(partidos) {
   const table = new Map();
   const row = (name) => {
     if (!table.has(name)) table.set(name, { jugador: name, pj: 0, pg: 0, pe: 0, pp: 0, puntos: 0 });
     return table.get(name);
   };
 
-  for (const m of matches) {
+  for (const m of partidos) {
     if (!m.resultado) continue; // pendiente de jugar
     for (const [team, players] of [["blancos", m.blancos], ["negros", m.negros]]) {
       for (const name of players) {

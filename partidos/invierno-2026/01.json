@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-07-01",
+  "blancos": [
+    "Choco",
+    "Adolfo",
+    "Laso",
+    "Alfonso",
+    "Pablo Monclova",
+    "Feli",
+    "Pablo Romero"
+  ],
+  "negros": [
+    "Miguel",
+    "Breval",
+    "Ale",
+    "Emilio Sanchez",
+    "Magan",
+    "Tonino",
+    "Saez"
+  ],
+  "invitados": [
+    "Ventura (blancos)",
+    "Luis Sano (negros)"
+  ],
+  "resultado": "blancos",
+  "marcador": "3-2"
+}

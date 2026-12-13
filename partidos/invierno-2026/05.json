@@ -1,0 +1,25 @@
+{
+  "fecha": "2026-09-02",
+  "blancos": [
+    "Juanfe",
+    "Adolfo",
+    "Magan",
+    "Jorge",
+    "Pedro",
+    "Saez",
+    "Jose",
+    "Josema"
+  ],
+  "negros": [
+    "Kevin",
+    "Emilio Sanchez",
+    "Ale",
+    "Breval",
+    "Barea",
+    "Robe",
+    "Pablo Romero",
+    "Jose Antonio"
+  ],
+  "resultado": "blancos",
+  "marcador": "4-1"
+}

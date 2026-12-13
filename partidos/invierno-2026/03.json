@@ -1,0 +1,25 @@
+{
+  "fecha": "2026-07-22",
+  "blancos": [
+    "Robe",
+    "Pedro",
+    "Jose",
+    "Jesus"
+  ],
+  "negros": [
+    "Laso",
+    "Pele",
+    "Diego",
+    "Saez",
+    "Pablo Moreno",
+    "Emilio Sanchez"
+  ],
+  "invitados": [
+    "Gardey (blancos)",
+    "David (Robe) (blancos)",
+    "Antonio (Robe) (blancos)",
+    "Pablo (negros)"
+  ],
+  "resultado": "negros",
+  "marcador": "4-8"
+}

@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-07-29",
+  "blancos": [
+    "Pele",
+    "Pedro",
+    "Robe",
+    "Jose",
+    "Diego",
+    "Pablo Moreno"
+  ],
+  "negros": [
+    "Saez",
+    "Jorge"
+  ],
+  "invitados": [
+    "desconocido (blancos)",
+    "desconocido (blancos)",
+    "desconocido (negros)",
+    "desconocido (negros)",
+    "desconocido (negros)",
+    "desconocido (negros)",
+    "desconocido (negros)",
+    "desconocido (negros)"
+  ],
+  "resultado": "blancos",
+  "marcador": "7-1"
+}

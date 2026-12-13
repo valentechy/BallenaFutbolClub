@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-12-02",
+  "blancos": [
+    "Juanfe",
+    "Laso",
+    "Josema",
+    "Ale",
+    "Alfonso",
+    "Pablo Moreno",
+    "Magan"
+  ],
+  "negros": [
+    "Barea",
+    "Pablo Romero",
+    "Jose",
+    "Tonino",
+    "Adolfo",
+    "Javi",
+    "Robe"
+  ],
+  "invitados": [
+    "Antonio (blancos)",
+    "Andy (negros)"
+  ],
+  "resultado": "blancos",
+  "marcador": "5-2"
+}

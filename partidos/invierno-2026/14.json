@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-11-04",
+  "blancos": [
+    "Barea",
+    "Tonino",
+    "Breval",
+    "Pablo Moreno",
+    "Ale Kun",
+    "Jose Antonio"
+  ],
+  "negros": [
+    "Javi",
+    "Juan Bautista",
+    "Juanfe",
+    "Pablo Romero",
+    "Robe",
+    "Jorge",
+    "Carlitos"
+  ],
+  "invitados": [
+    "Jose Tonino (blancos)",
+    "Josemi Kun (blancos)",
+    "Fran Tonino (negros)"
+  ],
+  "resultado": "negros",
+  "marcador": "4-6"
+}
