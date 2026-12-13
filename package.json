@@ -1,0 +1,10 @@
+{
+  "name": "ballena-futbol-club",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "resultado": "node scripts/set-result.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

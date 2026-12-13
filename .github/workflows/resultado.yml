@@ -1,0 +1,59 @@
+name: Registrar resultado
+
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha del partido (YYYY-MM-DD), debe existir partidos/<fecha>.json"
+        required: true
+      resultado:
+        description: "Resultado"
+        required: true
+        type: choice
+        options: [blancos, negros, empate]
+      marcador:
+        description: "Marcador opcional, formato blancos-negros (ej. 5-3)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resultado
+  cancel-in-progress: false
+
+jobs:
+  registrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Guardar resultado
+        env:
+          FECHA: ${{ inputs.fecha }}
+          RESULTADO: ${{ inputs.resultado }}
+          MARCADOR: ${{ inputs.marcador }}
+        run: node scripts/set-result.mjs "$FECHA" "$RESULTADO" "$MARCADOR"
+      - name: Validar y generar
+        run: node scripts/build.mjs
+      - name: Commit
+        env:
+          FECHA: ${{ inputs.fecha }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add partidos
+          git commit -m "Resultado ${FECHA}"
+          git push
+
+  publicar:
+    needs: registrar
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
